@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+    body {
+      margin: 0;
+    }
+
+    /* ✅ Custom toggle for Tailwind v2.2.19 */
+    #check:checked + label {
+      background-color: #6b21a8 /* green-500 */
+    }
+    #check:checked + label span {
+      transform: translateX(1.75rem); /* ~translate-x-7 */
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-[#FAFAFA]">
+  <div class="flex w-full max-w-6xl h-full">
+    <!-- Left Side -->
+    <div class="w-1/2 flex items-center">
+      <div class="text-center">
+        <img src="/images/Frame 1518.png" alt="Vault Illustration" class="mx-auto">
+        <p class="text-lg text-gray-700 mt-4">Unlock your potential with us!</p>
+      </div>
+    </div>
+
+    <!-- Right Side -->
+    <div class="w-1/2 flex items-center justify-center bg-white p-10">
+      <div class="w-full max-w-md">
+        <h2 class="text-2xl font-bold mb-6 text-gray-800">Sign in</h2>
+        <p class="text-gray-600 mb-6 font-bold">Kindly enter your details below</p>
+
+        <form class="space-y-4">
+          <!-- Email -->
+          <div>
+            <p class="py-2">Email</p>
+            <input type="email" placeholder="Email"
+              class="w-full p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+          </div>
+
+          <!-- Password -->
+<div>
+  <p class="py-2">Password</p>
+  <div class="relative">
+    <input id="password" type="password" placeholder="Password"
+      class="w-full p-2 border rounded-lg pr-10 focus:outline-none focus:ring-2 focus:ring-purple-500">
+
+    <!-- Eye Toggle Button -->
+    <button type="button" id="togglePassword"
+      class="absolute right-3 top-2.5 text-gray-500 hover:text-gray-700">
+      
+      <!-- Eye (Visible) -->
+      <svg id="eyeOpen" xmlns="http://www.w3.org/2000/svg" fill="none"
+        viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+        class="w-5 h-5 hidden">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 
+          7.36 4.5 12 4.5c4.639 0 8.576 3.01 
+          9.964 7.183.07.207.07.431 
+          0 .639C20.576 16.49 16.639 19.5 
+          12 19.5c-4.639 0-8.577-3.01-9.964-7.178z" />
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+      </svg>
+
+      <!-- Eye Slash (Hidden) -->
+      <svg id="eyeClosed" xmlns="http://www.w3.org/2000/svg" fill="none"
+        viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+        class="w-5 h-5">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M3.98 8.223A10.477 10.477 0 002.036 12.322c1.387 
+          4.173 5.324 7.183 9.964 7.183 
+          1.76 0 3.415-.452 4.836-1.244M6.228 
+          6.228A10.451 10.451 0 0112 4.5c4.639 
+          0 8.576 3.01 9.964 7.183a10.45 
+          10.45 0 01-4.031 5.225M6.228 
+          6.228L3 3m3.228 3.228L12 12m0 0l3.75 
+          3.75M12 12l6.772 6.772" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+
+          <!-- Remember Me as Switch + Forgot password -->
+          <div class="flex items-center justify-between">
+            <div class="flex justify-start space-x-2 items-center">
+              <input type="checkbox" id="check" class="hidden">
+              
+              <label for="check" class="w-14 h-7 bg-gray-400 relative rounded-full cursor-pointer transition-colors duration-300">
+                <span class="w-6 h-6 bg-white absolute rounded-full top-0.5 left-0.5 transition-transform duration-300"></span>
+              </label>
+            
+              <label for="check" class="font-semibold text-gray-700 cursor-pointer">Remember me</label>
+            </div>
+
+            <a href="#" class="text-purple-800 hover:underline">Forgot password?</a>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit"
+            class="w-full bg-purple-800 text-white p-2 rounded-full hover:bg-[#6b21a8]">
+            Sign in
+          </button>
+        </form>
+
+        <p class="text-center text-gray-600 mt-4">
+          Don't have an account? 
+          <a href="#" class="text-purple-900 hover:underline">Sign up</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  const togglePassword = document.getElementById("togglePassword");
+  const passwordInput = document.getElementById("password");
+  const eyeOpen = document.getElementById("eyeOpen");
+  const eyeClosed = document.getElementById("eyeClosed");
+
+  togglePassword.addEventListener("click", () => {
+    const isHidden = passwordInput.type === "password";
+    passwordInput.type = isHidden ? "text" : "password";
+
+    // Toggle icons
+    eyeOpen.classList.toggle("hidden", !isHidden);
+    eyeClosed.classList.toggle("hidden", isHidden);
+  });
+</script>
+
+</body>
+</html>

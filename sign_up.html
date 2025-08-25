@@ -1,0 +1,122 @@
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="h-screen w-screen flex items-center justify-center bg-[#FAFAFA]">
+
+  <div class="w-full h-full grid grid-cols-1 md:grid-cols-2">
+
+    <!-- Left Side -->
+    <div class="flex items-center justify-center">
+      <div class="">
+        <!-- Safe + Money Illustration -->
+        <img src="/images/Frame 1518.png" alt="safe" class="w-717 w-1024  ml-20">
+       
+      </div>
+    </div>
+
+    <!-- Right Side -->
+    <div class="flex flex-col justify-center px-4 md:px-16 mr-10">
+      <h2 class="text-2xl font-bold mb-2 ">Sign up</h2>
+      <p class="text-gray-500 mb-6">Kindly enter your details below</p>
+
+      <!-- Full Name -->
+      <div class="mb-4">
+        <label class="block text-sm font-medium mb-1">Full name</label>
+        <input type="text" placeholder="Type something"
+               class="w-full border rounded-md px-3 py-2 outline-none focus:ring-2 focus:ring-purple-500">
+      </div>
+
+      <!-- Email -->
+      <div class="mb-4">
+        <label class="block text-sm font-medium mb-1">Email</label>
+        <input type="email" placeholder="Type something"
+               class="w-full border rounded-md px-3 py-2 outline-none focus:ring-2 focus:ring-purple-500">
+      </div>
+
+      <!-- Password -->
+      <div class="mb-2">
+        <label class="block text-sm font-medium mb-1">Password</label>
+        <div class="relative">
+          <div class="relative">
+  <input id="password" type="password" placeholder="Type something"
+         class="w-full border rounded-md px-3 py-2 pr-10 outline-none focus:ring-2 focus:ring-purple-500">
+
+  <!-- Eye icon -->
+  <button type="button" onclick="togglePassword()" 
+          class="absolute right-3 top-2.5 text-gray-400 cursor-pointer">
+    <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+         stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+      <path stroke-linecap="round" stroke-linejoin="round"
+            d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 
+               7.36 4.5 12 4.5c4.639 0 8.576 3.01 
+               9.964 7.183.07.207.07.431 
+               0 .639C20.576 16.49 16.639 19.5 
+               12 19.5c-4.639 0-8.577-3.01-9.964-7.178z" />
+      <path stroke-linecap="round" stroke-linejoin="round"
+            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+    </svg>
+  </button>
+</div>
+      <!-- Password rules -->
+      <p class="text-xs text-gray-500 mb-4">
+        Minimum 8 characters with at least one uppercase, one lowercase, one special character and a number
+      </p>
+
+      <!-- Sign Up Button -->
+      <button class="w-full bg-purple-600 hover:bg-purple-700 text-white font-medium py-3 rounded-full">
+        Sign up
+      </button>
+
+      <!-- Login link -->
+      <p class="text-center text-sm text-gray-600 mt-6">
+        Already have an account? 
+        <a href="#" class="text-purple-600 font-medium hover:underline">Login</a>
+      </p>
+
+      <!-- Divider -->
+      <div class="flex items-center my-6">
+        <div class="flex-grow h-px bg-gray-300"></div>
+        <span class="px-4 text-sm text-gray-500">Or continue with</span>
+        <div class="flex-grow h-px bg-gray-300"></div>
+      </div>
+
+      <!-- Social Media Buttons -->
+      <div class="flex justify-center gap-6">
+        <!-- Google -->
+        <a href="#" class="flex items-center justify-center border border-2 border-gray-400  rounded-md px-6 py-2 w-24 hover:bg-purple-300">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" class="w-6 h-5" />
+        </a>
+        <!-- Apple -->
+        <a href="#" class="flex items-center justify-center border border-2 border-gray-400  rounded-md px-6 py-2 w-24 hover:bg-purple-300">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg" class="w-6 h-5" />
+        </a>
+        <!-- Facebook -->
+        <a href="#" class="flex items-center justify-center border border-2 border-gray-400 rounded-md px-6 py-2 w-24 hover:bg-purple-300">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/facebook/facebook-original.svg" class="w-6 h-5" />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  function togglePassword() {
+    const password = document.getElementById("password");
+    const eyeIcon = document.getElementById("eyeIcon");
+
+    if (password.type === "password") {
+      password.type = "text"; // Show password
+      eyeIcon.setAttribute("stroke", "#6D28D9"); // change color (purple) when active
+    } else {
+      password.type = "password"; // Hide password
+      eyeIcon.setAttribute("stroke", "currentColor"); // reset color
+    }
+  }
+</script>
+</body>
+</html>
+
